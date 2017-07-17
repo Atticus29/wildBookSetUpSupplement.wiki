@@ -2,6 +2,10 @@
 
 * Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick, and Postgres.
 
+1. Once you have the repo cloned (`git clone https://github.com/WildbookOrg/Wildbook`), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war"
+
+2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /var/lib/tomcat7/webapps) RENAMED as wildbook.war
+
 1. Create a WildbookScheduleQueue directory: `sudo mkdir /var/spool/WildbookScheduledQueue`
 
 2. In one session, exectute postgres: `sudo -u postgres psql` (`-h localhost`?)
