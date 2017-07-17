@@ -58,6 +58,9 @@ Note: you may need to hit the reload button for all of the content to appear (it
 2. Add the line `JAVA_HOME=/usr/lib/jvm/java-8-openjdk` to your .bashrc or .bash_profile
 3. Logout and ssh in again (or source the .bashrc or .bash_profile again).
 
+## Install postgres
+1. `sudo apt install postgresql`
+
 ## Install tomcat
 1. You might need to download Cyberduck to transfer the tar file over to EC2. You won't have a username or password, so you'll need to use public key authentication and provide your .pem file that you get from EC2. [Tutorial here](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9).
 2. `tar -xvf apache-tomcat-7.0.79.tar.gz`
