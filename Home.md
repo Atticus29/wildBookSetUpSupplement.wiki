@@ -40,6 +40,7 @@ Note: you may need to hit the reload button for all of the content to appear (it
 
 # Setting up wildbook in an EC2 instance:
 
+## General set up
 1. Create the instance (I found [this video](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9) helpful).
 2. Start the instance.
 3. On your EC2 console, navigate in the left menu to Security Groups. 
@@ -47,4 +48,37 @@ Note: you may need to hit the reload button for all of the content to appear (it
 5. Click the actions button, and select "edit inbound rules".
 6. Click "Add rule" and add a custom TCP rule with port range 8080. Click save.
 3. SSH in to the instance from commandline (Note: you'll need the .pem file handy to do this; e.g., `ssh -i "flukebot_test.pem" ubuntu@ec2-35-166-169-17.us-west-2.compute.amazonaws.com`). From there, launch postgres, psql, and tomcat as described above (note: you may have to ssh in with separate terminal sessions for postgres and tomcat).
+
+## Install java
+1. `sudo apt-get update`.
+2. `sudo apt-get install default-jre`.
+3. Check with `java -version`.
+
+## Install tomcat
+1. You might need to download Cyberduck to transfer the tar file over to EC2. You won't have a username or password, so you'll need to use public key authentication and provide your .pem file that you get from EC2. [Tutorial here](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9).
+2. `tar -xvf apache-tomcat-7.0.79.tar.gz`
+2. `sudo -i`
+3. `mv apache-tomcat-7.0.79 /var/lib`
+4. `ln -s apache-tomcat-7.0.79 tomcat` to make it easier to reference going forward.
+5. `chmod -R 777 tomcat`
+6. You should be able to cd to bin/ now and execute `./startup.sh`.
+Output should be:
+
+>Using CATALINA_BASE:   /var/lib/tomcat7
+>Using CATALINA_HOME:   /var/lib/tomcat7
+>Using CATALINA_TMPDIR: /var/lib/tomcat7/temp
+>Using JRE_HOME:        /usr
+>Using CLASSPATH:       /var/lib/tomcat7/bin/bootstrap.jar:/var/lib/tomcat7/bin/tomcat-juli.jar
+>Tomcat started.
+
+## Install ImageMagick
+1. Download the unix tar from [here](https://www.imagemagick.org/script/install-source.php).
+2. Transfer it to the EC2 instance (say, using Cyberduck).
+3. `tar xvzf ImageMagick.tar.gz`
+4. `autoconf`? I'm not quite sure what got it to work, actually...
+5. `./configure`
+6. `make`
+7. `sudo make install`
+
+## Loading URL
 5. Navigate to something like http://YOURIP:8080/wildbook in your browser, where YOURIP can be retrieved in the Instances tab of EC2, in the IPv4 column (that EC2 setup video above will help you with this as well).
