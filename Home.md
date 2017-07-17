@@ -1,6 +1,6 @@
 # Welcome to the wildBookSetUp wiki!
 
-* Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick, and Postgres.
+* Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick [from source if linux](https://www.imagemagick.org/script/install-source.php), and Postgres.
 
 1. Once you have the repo cloned (`git clone https://github.com/WildbookOrg/Wildbook`), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war"
 
