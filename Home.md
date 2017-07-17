@@ -4,7 +4,7 @@ Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to instal
 
 Create a WildbookScheduleQueue directory: `sudo mkdir /var/spool/WildbookScheduledQueue`
 
-In one session, exectute postgres: `sudo -u postgres psql`
+In one session, exectute postgres: `sudo -u postgres psql` (`-h localhost`?)
 
 Then, set up a wildbook database as follows:
 
@@ -23,3 +23,6 @@ It might be helpful to monitor the Catalina.out file to look for errors. You can
 
 Try: 
 `tail -f /var/lib/tomcat7/logs/catalina.out`
+
+Visit the url (e.g. http://localhost:8080 locally or http://52.41.122.229/localhost:8080/wildbook in an EC2 instance).
+Note: you may need to hit the reload button for all of the content to appear (it's not clear to us why)
