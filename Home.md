@@ -2,7 +2,7 @@
 
 * Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick [from source if linux](https://www.imagemagick.org/script/install-source.php), and Postgres.
 
-1. Once you have the repo cloned (`git clone https://github.com/WildbookOrg/Wildbook`), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war"
+1. Once you have the repo cloned (`git clone https://github.com/WildbookOrg/Wildbook`), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war". NOTE that you may have to change permissions of the mavenBuild.sh file (`chomd 777 mavenBuild.sh`) and also have Java installed (see below) and a variable JAVA_HOME defined in the .bashrc file.
 
 2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /var/lib/tomcat7/webapps) RENAMED as wildbook.war
 
@@ -53,6 +53,11 @@ Note: you may need to hit the reload button for all of the content to appear (it
 2. `sudo apt-get install default-jre`.
 3. Check with `java -version`.
 
+*Better version
+1. `sudo apt-get install openjdk-8-jdk`
+2. Add the line `JAVA_HOME=/usr/lib/jvm/java-8-openjdk` to your .bashrc or .bash_profile
+3. Logout and ssh in again (or source the .bashrc or .bash_profile again).
+
 ## Install tomcat
 1. You might need to download Cyberduck to transfer the tar file over to EC2. You won't have a username or password, so you'll need to use public key authentication and provide your .pem file that you get from EC2. [Tutorial here](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9).
 2. `tar -xvf apache-tomcat-7.0.79.tar.gz`
@@ -78,6 +83,9 @@ Output should be:
 5. `./configure`
 6. `make`
 7. `sudo make install`
+
+## Install maven
+1. `sudo apt-get install maven`
 
 ## Loading URL
 3. SSH in to the instance from commandline (Note: you'll need the .pem file handy to do this; e.g., `ssh -i "flukebot_test.pem" ubuntu@ec2-35-166-169-17.us-west-2.compute.amazonaws.com`). From there, launch postgres, psql, and tomcat as described above (note: you may have to ssh in with separate terminal sessions for postgres and tomcat).
