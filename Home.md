@@ -27,6 +27,8 @@ GRANT ALL PRIVILEGES ON DATABASE wildbook to wildbook;
 , you'll have to manually remove those. This can be accomplished by typing `SELECT pid FROM pg_stat_activity where pid <> pg_backend_pid();
 ` and then `SELECT pg_terminate_backend($1);`, where `$1` represents each ID.
 
+If you want to remove all of them at once, type `SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = 'wildbook'  AND pid <> pg_backend_pid();`
+
 4. In another terminal session (without closing the first), execute tomcat.
 If tomcat7 is installed in, say, "/var/lib/tomcat7/bin", navigate there and execute `.startup.sh`.
 
