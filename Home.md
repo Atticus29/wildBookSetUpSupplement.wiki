@@ -6,7 +6,7 @@
 
 2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /var/lib/tomcat7/webapps) RENAMED as wildbook.war
 
-1. Create a WildbookScheduleQueue directory: `sudo mkdir /var/spool/WildbookScheduledQueue`
+1. Create a WildbookScheduleQueue directory: `sudo mkdir /var/spool/WildbookScheduledQueue` OR, depending on which branch of the repo you're setting up, you may need to create /tmp/ScheduledQueue instead (`sudo mkdri /tmp/ScheduledQueue`).
 
 2. In one session, exectute postgres: `sudo -u postgres psql` (`-h localhost`?)
 
