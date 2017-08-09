@@ -13,9 +13,11 @@
 3. Then, set up a wildbook database as follows:
 
 ```
+SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = 'wildbook'  AND pid <> pg_backend_pid();
 DROP DATABASE wildbook;
 CREATE USER temporaryuser WITH PASSWORD 'wildbook';
 REASSIGN OWNED BY wildbook TO temporaryuser;
+DROP OWNED BY wildbook;
 DROP USER wildbook;
 CREATE USER wildbook WITH PASSWORD 'wildbook';
 REASSIGN OWNED BY temporaryuser TO wildbook;
