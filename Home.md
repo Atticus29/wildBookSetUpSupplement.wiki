@@ -14,8 +14,12 @@
 
 ```
 DROP DATABASE wildbook;
+CREATE USER temporaryuser WITH PASSWORD 'wildbook';
+REASSIGN OWNED BY wildbook TO temporaryuser;
 DROP USER wildbook;
 CREATE USER wildbook WITH PASSWORD 'wildbook';
+REASSIGN OWNED BY temporaryuser TO wildbook;
+DROP USER temporaryuser;
 CREATE DATABASE wildbook WITH OWNER wildbook;
 GRANT ALL PRIVILEGES ON DATABASE wildbook to wildbook;
 ```
