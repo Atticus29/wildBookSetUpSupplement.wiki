@@ -66,7 +66,7 @@ Note: you may need to hit the reload button for all of the content to appear (it
 
 ## Install tomcat
 1. You might need to download Cyberduck to transfer the tar file over to EC2. You won't have a username or password, so you'll need to use public key authentication and provide your .pem file that you get from EC2. [Tutorial here](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9).
-2. `tar -xvf apache-tomcat-7.0.79.tar.gz`
+2. `tar -xvf apache-tomcat-7.0.79(ORWHICHEVERVERSIONYOUHAVE).tar.gz`
 2. `sudo -i`
 3. `mv apache-tomcat-7.0.79 /var/lib`
 4. `ln -s apache-tomcat-7.0.79 tomcat` to make it easier to reference going forward.
