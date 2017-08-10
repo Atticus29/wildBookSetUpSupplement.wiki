@@ -120,3 +120,4 @@ Output should be:
 6. If the page isn't loading, check that port is "80" in the Connector tag (the one with connectionTimeout) in /opt/tomcat/conf/server.xml: 
 ![connector xml tag](https://github.com/Atticus29/wildBookSetUpSupplement/blob/master/connector.png)
 7. You may also want to change the "path" in the Context tag to "" and the docBase in the same tag to "wildbook":
+![context tag xml](https://github.com/Atticus29/wildBookSetUpSupplement/blob/master/context.png)
