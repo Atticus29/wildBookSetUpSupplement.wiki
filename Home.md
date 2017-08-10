@@ -1,8 +1,22 @@
 # Welcome to the wildBookSetUp wiki!
 
-* Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick [from source if linux](https://www.imagemagick.org/script/install-source.php), and Postgres.
+1. Follow the [manual](http://www.wildbook.org/doku.php?id=documentation) to install Java SE 7/8, Tomcat 7, ImageMajick [from source if linux](https://www.imagemagick.org/script/install-source.php), and Postgres.
 
-1. Once you have the repo cloned (`git clone https://github.com/WildbookOrg/Wildbook`), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war". NOTE that you may have to change permissions of the mavenBuild.sh file (`chomd 777 mavenBuild.sh`) and also have Java installed (see below) and a variable JAVA_HOME defined in the .bashrc file.
+1. Clone the wildbook repo `git clone https://github.com/WildbookOrg/Wildbook`.
+
+2. Generate a twitter.properties file in the repo's main directory. Fill it with the following:
+
+>debug = null; #Not sure what to put here
+
+>consumerKey = [GET_YOUR_KEYS_FROM_TWITTER_DEV_APP](https://apps.twitter.com/app/new)
+
+>consumerSecret = GET_YOUR_KEYS_FROM_TWITTER_DEV_APP
+
+>accessToken = GET_YOUR_KEYS_FROM_TWITTER_DEV_APP
+
+>accessTokenSecret = GET_YOUR_KEYS_FROM_TWITTER_DEV_APP
+
+1. Once you have the repo cloned (), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war". NOTE that you may have to change permissions of the mavenBuild.sh file (`chomd 777 mavenBuild.sh`) and also have Java installed (see below) and a variable JAVA_HOME defined in the .bashrc file.
 
 2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /var/lib/tomcat7/webapps) RENAMED as wildbook.war
 
