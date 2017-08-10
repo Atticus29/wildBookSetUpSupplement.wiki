@@ -18,7 +18,7 @@
 
 1. Once you have the repo cloned (), run mavenBuild.sh. This will generate a .war file called, "./Wildbook/target/wildbook-6.0.0-EXPERIMENTAL.war". NOTE that you may have to change permissions of the mavenBuild.sh file (`chomd 777 mavenBuild.sh`) and also have Java installed (see below) and a variable JAVA_HOME defined in the .bashrc file.
 
-2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /var/lib/tomcat7/webapps) RENAMED as wildbook.war
+2. Copy this file over to the tomcat directory's webapps subdirectory (e.g., /opt/tomcat/webapps) RENAMED as wildbook.war
 
 1. Create a WildbookScheduleQueue directory: `sudo mkdir /var/spool/WildbookScheduledQueue` OR, depending on which branch of the repo you're setting up, you may need to create /tmp/ScheduledQueue instead (`sudo mkdir /tmp/ScheduledQueue`).
 
@@ -45,12 +45,12 @@ GRANT ALL PRIVILEGES ON DATABASE wildbook to wildbook;
 If you want to remove all of them at once, type `SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = 'wildbook'  AND pid <> pg_backend_pid();`
 
 4. In another terminal session (without closing the first), execute tomcat.
-If tomcat7 is installed in, say, "/var/lib/tomcat7/bin", navigate there and execute `.startup.sh`.
+If tomcat7 is installed in, say, "/opt/tomcat/bin", navigate there and execute `.startup.sh`.
 
-5. It might be helpful to monitor the Catalina.out file to look for errors. You can find this in: /var/lib/tomcat7/logs/catalina.out. 
+5. It might be helpful to monitor the Catalina.out file to look for errors. You can find this in: /opt/tomcat/logs/catalina.out. 
 
 Try: 
-`tail -f /var/lib/tomcat7/logs/catalina.out`
+`tail -f /opt/tomcat/logs/catalina.out`
 
 6. Visit the url (e.g. http://localhost:8080 locally).
 Note: you may need to hit the reload button for all of the content to appear (it's not clear to us why)
@@ -80,19 +80,25 @@ Note: you may need to hit the reload button for all of the content to appear (it
 
 ## Install tomcat
 1. You might need to download Cyberduck to transfer the tar file over to EC2. You won't have a username or password, so you'll need to use public key authentication and provide your .pem file that you get from EC2. [Tutorial here](https://www.youtube.com/watch?v=26bajyD4fLg&list=PLRqwX-V7Uu6atTSxoRiVnSuOn6JHnq2yV&index=9).
-2. `tar -xvf apache-tomcat-7.0.79(ORWHICHEVERVERSIONYOUHAVE).tar.gz`
+2. `tar -xvf apache-tomcat-7.0.79(OR_WHICHEVER_VERSION_YOU_HAVE).tar.gz`
 2. `sudo -i`
-3. `mv apache-tomcat-7.0.79 /var/lib`
-4. `ln -s apache-tomcat-7.0.79 tomcat` to make it easier to reference going forward.
+3. `mv apache-tomcat-7.0.79 /opt/tomcat`
 5. `chmod -R 777 tomcat`
+5. `sudo groupadd tomcat`
+5. `sudo useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat`
+5. `cd /opt/tomcat`
+5. `sudo chgrp -R tomcat *`
+5. `sudo chmod g+rwx *` Probably overkill
+5. `sudo chown -R tomcat *`
+5. Following [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-apache-tomcat-8-on-ubuntu-14-04) may be helpful as well, but be aware that it doesn't fully fix the tomcat ownership issues
 6. You should be able to cd to bin/ now and execute `./startup.sh`.
 Output should be:
 
->Using CATALINA_BASE:   /var/lib/tomcat7
->Using CATALINA_HOME:   /var/lib/tomcat7
->Using CATALINA_TMPDIR: /var/lib/tomcat7/temp
+>Using CATALINA_BASE:   /opt/tomcat
+>Using CATALINA_HOME:   /opt/tomcat
+>Using CATALINA_TMPDIR: /opt/tomcat/temp
 >Using JRE_HOME:        /usr
->Using CLASSPATH:       /var/lib/tomcat7/bin/bootstrap.jar:/var/lib/tomcat7/bin/tomcat-juli.jar
+>Using CLASSPATH:       /opt/tomcat/bin/bootstrap.jar:/opt/tomcat/bin/tomcat-juli.jar
 >Tomcat started.
 
 ## Install ImageMagick
