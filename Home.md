@@ -85,7 +85,8 @@ Output should be:
 1. Download the unix tar from [here](https://www.imagemagick.org/script/install-source.php).
 2. Transfer it to the EC2 instance (say, using Cyberduck).
 3. `tar xvzf ImageMagick.tar.gz`
-4. `autoconf`? I'm not quite sure what got it to work, actually...
+3. `sudo apt-get install build-essential`
+3. `sudo apt-get install make`
 5. `./configure`
 6. `make`
 7. `sudo make install`
