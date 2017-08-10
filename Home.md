@@ -118,4 +118,5 @@ Output should be:
 3. SSH in to the instance from commandline (Note: you'll need the .pem file handy to do this; e.g., `ssh -i "flukebot_test.pem" ubuntu@ec2-35-166-169-17.us-west-2.compute.amazonaws.com`). From there, launch postgres and psql (`sudo -u postgres psql`), and tomcat as described above (note: you may have to ssh in with separate terminal sessions for postgres and tomcat).
 5. Navigate to something like http://YOURIP:8080/wildbook in your browser, where YOURIP can be retrieved in the Instances tab of EC2, in the IPv4 column (that EC2 setup video above will help you with this as well).
 6. If the page isn't loading, check that port is "80" in the Connector tag (the one with connectionTimeout) in /opt/tomcat/conf/server.xml: 
+![connector xml tag](https://github.com/Atticus29/wildBookSetUpSupplement/blob/master/connector.png)
 7. You may also want to change the "path" in the Context tag to "" and the docBase in the same tag to "wildbook":
