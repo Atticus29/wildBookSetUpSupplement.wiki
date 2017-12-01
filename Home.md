@@ -4,7 +4,7 @@
 
 1. Clone the wildbook repo `git clone https://github.com/WildbookOrg/Wildbook`.
 
-2. Generate a twitter.properties file in the repo's main directory. Fill it with the following:
+2. For the twitter project, generate a twitter.properties file in the repo's main directory. Fill it with the following:
 
 >debug = null; #Not sure what to put here
 
