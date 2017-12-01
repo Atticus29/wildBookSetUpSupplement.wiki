@@ -122,5 +122,5 @@ Output should be:
 7. You may also want to change the "path" in the Context tag to "" and the docBase in the same tag to "wildbook":
 ![context tag xml](https://github.com/Atticus29/wildBookSetUpSupplement/blob/master/context.png)
 
-# Other useful commands
-[Take a look here](https://www.evernote.com/l/ADKuOFumwpFD1bkQwx2jl6ItQ2PBSMCiw8w)
+# Other useful commands and URLs
+[Take a look here](https://www.evernote.com/l/ADKuOFumwpFD1bkQwx2jl6ItQ2PBSMCiw8w) Note that these commands are specific to the ami instance hosting the twitterbot (so don't use that IP address for other things; replace with your own IP address)
